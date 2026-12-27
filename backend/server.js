@@ -100,6 +100,7 @@ app.get("/api/auth/me", protect, async (req, res) => {
 });
 
 
+
 const PORT = process.env.PORT || 5000;
 
 // Create HTTP server
@@ -108,9 +109,37 @@ const server = http.createServer(app);
 // Initialize WebSocket
 initializeWebSocket(server);
 
-// Start server
-server.listen(PORT, () => {
-  console.log(`Krikbuzz server running on port ${PORT}`);
+// Initialize database and start server
+const startServer = async () => {
+  try {
+    await prisma.$connect();
 
-  startDemoSimulator();
-});
+    // Create demo match only if it does not already exist
+    await prisma.match.upsert({
+      where: { id: "demo" },
+      update: {},
+      create: {
+        id: "demo",
+        title: "India vs Australia - Live Demo",
+        teamA: "India",
+        teamB: "Australia",
+        teamAShort: "IND",
+        teamBShort: "AUS",
+        venue: "Demo Cricket Stadium",
+      },
+    });
+
+    console.log("Demo match is ready.");
+
+    server.listen(PORT, () => {
+      console.log(`Krikbuzz server running on port ${PORT}`);
+      startDemoSimulator();
+    });
+
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
+};
+
+startServer();
