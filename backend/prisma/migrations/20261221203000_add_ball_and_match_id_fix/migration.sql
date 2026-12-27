@@ -1,9 +1,3 @@
-
--- AlterTable
-ALTER TABLE `match` DROP PRIMARY KEY,
-    MODIFY `id` VARCHAR(191) NOT NULL,
-    ADD PRIMARY KEY (`id`);
-
 -- CreateTable
 CREATE TABLE `Ball` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,

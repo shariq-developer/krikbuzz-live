@@ -1,6 +1,6 @@
 -- CreateTable
 CREATE TABLE `Match` (
-    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `id` VARCHAR(191) NOT NULL,
     `title` VARCHAR(191) NOT NULL,
     `teamA` VARCHAR(191) NOT NULL,
     `teamB` VARCHAR(191) NOT NULL,
